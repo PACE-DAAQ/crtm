@@ -347,6 +347,12 @@ CONTAINS
           ! Save the Backscat_Coefficient, only non-zero for GOCART-GEOS5
           ! CD: double check if should be divided by 2PI
           RTSolution(ln,m)%Backscat_Coefficient(1:Atmosphere(m)%n_Layers) = AtmOptics%Backscat_Coefficient
+          ! Save the layer SCATTERING optical depth, sum_n tau_n*w_n (forward only).
+          ! In CRTM_AOD the AtmOptics SSA array is never normalised by the layer
+          ! optical depth, so it still holds the scattering optical depth. Hence
+          !   layer SSA  = Single_Scatter_Albedo / Layer_Optical_Depth
+          !   layer AAOD = Layer_Optical_Depth - Single_Scatter_Albedo
+          RTSolution(ln,m)%Single_Scatter_Albedo(1:Atmosphere(m)%n_Layers) = AtmOptics%Single_Scatter_Albedo
           
         END DO Channel_Loop
 
