@@ -238,6 +238,10 @@ add_library(${PROJECT_NAME} ${LIBRARY_TYPE} ${crtm_src_files})
 target_link_libraries(${PROJECT_NAME} PUBLIC OpenMP::OpenMP_Fortran)
 target_link_libraries(${PROJECT_NAME} PUBLIC NetCDF::NetCDF_Fortran)
 
+# Capability flag for consumers (e.g. UFO AodCRTM aaod/ssa): CRTM_AOD returns the layer
+# scattering optical depth in RTSolution%Single_Scatter_Albedo. Exported with the target.
+target_compile_definitions(${PROJECT_NAME} INTERFACE CRTM_AOD_SCATTERING_OD)
+
 # Set the Fortran module directory for build and install phases
 set_target_properties(${PROJECT_NAME} PROPERTIES
     Fortran_MODULE_DIRECTORY ${CMAKE_BINARY_DIR}/${MODULE_DIR})
